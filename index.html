@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Life Stylish - Seu Guarda-Roupa Virtual</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="shortcut icon" href="./favicon/1.png" type="image/x-icon">
+</head>
+<body>
+  <header class="landing-header">
+    <div class="topbar">
+      <h1>Life Stylish</h1>
+      <div class="controls">
+        <!-- Botão de alternância de tema -->
+        <button id="themeToggle" class="btn small" aria-label="Alternar tema">🌙</button>
+      </div>
+    </div>
+    <p>Organize suas roupas, crie looks e tenha estilo em qualquer estação. Sustentabilidade e confiança, usando o que você já tem.</p>
+    <nav>
+      <a href="#wardrobe" class="btn">Meu Guarda-Roupa</a>
+      <a href="#look-builder" class="btn btn-alt">Montar Look</a>
+    </nav>
+  </header>
+
+  <section class="landing-section">
+    <h2>O que você pode fazer</h2>
+    <div class="features">
+      <div class="feature"><h3>Adicionar</h3><p>Adicione suas peças com fotos e detalhes.</p></div>
+      <div class="feature"><h3>Montar</h3><p>Monte looks, combinando o que você já tem.</p></div>
+      <div class="feature"><h3>Salvar</h3><p>Salve e recupere seus looks favoritos.</p></div>
+      <div class="feature"><h3>Sustentável</h3><p>Reaproveite sua roupa e reduza consumo.</p></div>
+    </div>
+  </section>
+
+  <section id="look-builder" class="look-builder-section">
+    <h2>Montar Meu Look</h2>
+    <p>Clique nas peças para ver a combinação na tela. Depois salve o look com um nome.</p>
+
+    <div class="look-container">
+      <div id="lookDisplay" class="look-display">
+        <p>Selecione uma peça de cada categoria para montar seu look.</p>
+      </div>
+
+      <div class="look-selector">
+  <div class="selector-controls" style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:20px;">
+
+    <!-- 🔍 Campo de busca -->
+    <input id="searchInput" type="search" placeholder="Buscar por nome, tag ou cor"
+      style="padding:12px 16px; border-radius:30px; border:2px solid var(--primary-light); font-size:1rem; background:var(--text-light); color:var(--text-dark); box-shadow:0 3px 8px var(--shadow); transition:all 0.3s ease; outline:none;"
+      onfocus="this.style.borderColor='var(--primary)'; this.style.transform='scale(1.05)';"
+      onblur="this.style.borderColor='var(--primary-light)'; this.style.transform='scale(1)'">
+
+    <!-- ☀️ Filtro de estação -->
+    <select id="seasonFilter"
+      style="padding:12px 16px; border-radius:30px; border:2px solid var(--primary-light); font-size:1rem; background:var(--text-light); color:var(--text-dark); box-shadow:0 3px 8px var(--shadow); cursor:pointer; transition:all 0.3s ease;"
+      onmouseover="this.style.borderColor='var(--primary-dark)'; this.style.transform='scale(1.05)';"
+      onmouseout="this.style.borderColor='var(--primary-light)'; this.style.transform='scale(1)'">
+      <option value="all">Todas as estações</option>
+      <option value="verao">Verão</option>
+      <option value="inverno">Inverno</option>
+      <option value="primavera">Primavera</option>
+      <option value="outono">Outono</option>
+    </select>
+
+    <!-- ⭐ Checkbox de favoritos -->
+    <label for="onlyFavorites"
+      style="display:flex; align-items:center; gap:6px; padding:10px 16px; border-radius:30px; border:2px solid var(--primary-light); background:var(--text-light); color:var(--text-dark); font-weight:500; cursor:pointer; box-shadow:0 3px 8px var(--shadow); transition:all 0.3s ease;"
+      onmouseover="this.style.borderColor='var(--primary-dark)'; this.style.transform='scale(1.05)';"
+      onmouseout="this.style.borderColor='var(--primary-light)'; this.style.transform='scale(1)'">
+      <input id="onlyFavorites" type="checkbox" style="accent-color:var(--primary); transform:scale(1.3); cursor:pointer;">
+      Favoritos
+    </label>
+  </div>
+
+  <div class="occasion-controls" style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
+    <!-- 🎯 Escolher ocasião -->
+    <select id="occasion-selector"
+      style="padding:12px 16px; border-radius:30px; border:2px solid var(--primary-light); font-size:1rem; background:var(--text-light); color:var(--text-dark); box-shadow:0 3px 8px var(--shadow); cursor:pointer; transition:all 0.3s ease;"
+      onmouseover="this.style.borderColor='var(--primary-dark)'; this.style.transform='scale(1.05)';"
+      onmouseout="this.style.borderColor='var(--primary-light)'; this.style.transform='scale(1)'">
+      <option value="">Escolha a ocasião</option>
+      <option value="casual">Casual</option>
+      <option value="trabalho">Trabalho</option>
+      <option value="festa">Festa</option>
+      <option value="academia">Academia</option>
+    </select>
+
+    <!-- 🤖 Botão Gerar Look Inteligente -->
+    <button id="btnGenerateLookAI" class="btn"
+      style="padding:12px 24px; border-radius:40px; background:var(--primary); color:var(--text-light); font-weight:600; font-size:1rem; border:none; cursor:pointer; box-shadow:0 6px 14px var(--shadow); transition:all 0.3s ease;"
+      onmouseover="this.style.background='var(--primary-dark)'; this.style.transform='scale(1.08)';"
+      onmouseout="this.style.background='var(--primary)'; this.style.transform='scale(1)'">
+      💡 Gerar Look Inteligente
+    </button>
+
+    <button id="btnGenerateLookIA" class="btn-inteligente"
+    style="padding:12px 24px; border-radius:40px; background:var(--primary); color:var(--text-light); font-weight:600; font-size:1rem; border:none; cursor:pointer; box-shadow:0 6px 14px var(--shadow); transition:all 0.3s ease;"
+      onmouseover="this.style.background='var(--primary-dark)'; this.style.transform='scale(1.08)';"
+      onmouseout="this.style.background='var(--primary)'; this.style.transform='scale(1)'">
+  🤖 Gerar Look com IA
+</button>
+
+  </div>
+</div>
+
+
+        <h3>Tops</h3>
+        <div id="tops-selector" class="selector-grid" data-category="top"></div>
+
+        <h3>Partes de Baixo</h3>
+        <div id="bottoms-selector" class="selector-grid" data-category="bottom"></div>
+
+        <h3>Calçados</h3>
+        <div id="shoes-selector" class="selector-grid" data-category="shoes"></div>
+
+        <h3>Casacos/Terceira Peça</h3>
+        <div id="outer-selector" class="selector-grid" data-category="outer"></div>
+
+        <div class="save-look-area">
+          <input id="saveLookName" placeholder="Nome do look (opcional)">
+          <button id="saveLookBtn" class="btn" style="display:none;">Salvar Este Look</button>
+        </div>
+      </div>
+    </div>
+
+    <h3>Looks Salvos</h3>
+    <div id="savedLooks" class="grid saved-looks-grid"></div>
+  </section>
+
+  <section id="wardrobe" class="wardrobe-section">
+    <h2>Meu Guarda-Roupa</h2>
+    <form id="addForm" enctype="multipart/form-data" class="add-form"
+  style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; padding:20px; border-radius:20px; background:linear-gradient(135deg, var(--primary-light), var(--gray-light)); box-shadow:0 6px 18px var(--shadow);">
+
+  <input type="text" name="name" placeholder="Nome da peça" required
+    style="margin:8px; padding:12px 16px; border-radius:30px; border:2px solid var(--primary-light); font-size:1rem; background:var(--text-light); color:var(--text-dark); box-shadow:0 3px 8px var(--shadow); transition:all 0.3s ease; outline:none;"
+    onfocus="this.style.borderColor='var(--primary)'; this.style.transform='scale(1.05)';"
+    onblur="this.style.borderColor='var(--primary-light)'; this.style.transform='scale(1)'">
+
+  <select name="category" required
+    style="margin:8px; padding:12px 16px; border-radius:30px; border:2px solid var(--primary-light); font-size:1rem; background:var(--text-light); color:var(--text-dark); box-shadow:0 3px 8px var(--shadow); cursor:pointer; transition:all 0.3s ease;"
+    onmouseover="this.style.borderColor='var(--primary-dark)'; this.style.transform='scale(1.05)';"
+    onmouseout="this.style.borderColor='var(--primary-light)'; this.style.transform='scale(1)'">
+    <option value="">Categoria...</option>
+    <option value="top">Top / Camisa</option>
+    <option value="bottom">Calça / Saia</option>
+    <option value="outer">Casaco / Jaqueta</option>
+    <option value="shoes">Calçados</option>
+  </select>
+
+  <input type="text" name="color" placeholder="Cor (ex: azul)"
+    style="margin:8px; padding:12px 16px; border-radius:30px; border:2px solid var(--primary-light); font-size:1rem; background:var(--text-light); color:var(--text-dark); box-shadow:0 3px 8px var(--shadow); transition:all 0.3s ease; outline:none;"
+    onfocus="this.style.borderColor='var(--primary)'; this.style.transform='scale(1.05)';"
+    onblur="this.style.borderColor='var(--primary-light)'; this.style.transform='scale(1)'">
+
+  <select name="season"
+    style="margin:8px; padding:12px 16px; border-radius:30px; border:2px solid var(--primary-light); font-size:1rem; background:var(--text-light); color:var(--text-dark); box-shadow:0 3px 8px var(--shadow); cursor:pointer; transition:all 0.3s ease;"
+    onmouseover="this.style.borderColor='var(--primary-dark)'; this.style.transform='scale(1.05)';"
+    onmouseout="this.style.borderColor='var(--primary-light)'; this.style.transform='scale(1)'">
+    <option value="todas">Todas as estações</option>
+    <option value="verao">Verão</option>
+    <option value="inverno">Inverno</option>
+    <option value="primavera">Primavera</option>
+    <option value="outono">Outono</option>
+  </select>
+
+  <input type="text" name="tags" placeholder="tags separadas por vírgula"
+    style="margin:8px; padding:12px 16px; border-radius:30px; border:2px solid var(--primary-light); font-size:1rem; background:var(--text-light); color:var(--text-dark); box-shadow:0 3px 8px var(--shadow); transition:all 0.3s ease; outline:none;"
+    onfocus="this.style.borderColor='var(--primary)'; this.style.transform='scale(1.05)';"
+    onblur="this.style.borderColor='var(--primary-light)'; this.style.transform='scale(1)'">
+
+  <label for="image_upload" class="file-label"
+    style="display:block; width:100%; text-align:center; color:var(--primary-dark); font-weight:600; margin-top:10px; font-size:1.1rem;">
+    Upload da Imagem (max 3MB):
+  </label>
+
+  <input type="file" name="image" id="image_upload" accept="image/*"
+    style="margin:8px; padding:10px; border-radius:20px; border:2px solid var(--primary-light); background:var(--text-light); color:var(--text-dark); box-shadow:0 3px 8px var(--shadow); cursor:pointer; transition:all 0.3s ease;"
+    onmouseover="this.style.borderColor='var(--primary-dark)'; this.style.transform='scale(1.05)';"
+    onmouseout="this.style.borderColor='var(--primary-light)'; this.style.transform='scale(1)'">
+
+  <input type="url" name="image_link" placeholder="Ou cole o link da imagem (URL)"
+    style="margin:8px; padding:12px 16px; border-radius:30px; border:2px solid var(--primary-light); font-size:1rem; background:var(--text-light); color:var(--text-dark); box-shadow:0 3px 8px var(--shadow); transition:all 0.3s ease; outline:none;"
+    onfocus="this.style.borderColor='var(--primary)'; this.style.transform='scale(1.05)';"
+    onblur="this.style.borderColor='var(--primary-light)'; this.style.transform='scale(1)'">
+
+  <button type="submit" class="btn"
+    style="margin:12px; padding:12px 24px; border-radius:40px; background:var(--primary); color:var(--text-light); font-weight:600; font-size:1rem; border:none; cursor:pointer; box-shadow:0 6px 14px var(--shadow); transition:all 0.3s ease;"
+    onmouseover="this.style.background='var(--primary-dark)'; this.style.transform='scale(1.08)';"
+    onmouseout="this.style.background='var(--primary)'; this.style.transform='scale(1)'">
+    Adicionar Peça
+  </button>
+</form>
+
+
+
+    <div id="addMsg" class="msg"></div>
+    <h3>Todas as minhas peças:</h3>
+    <div id="itemsGrid" class="grid"></div>
+  </section>
+
+  <section id="links" class="linktree-section">
+    <div class="linktree-container">
+      <h2>@nathalybraaz</h2>
+      <p>Me encontre também em:</p>
+      <a href="#wardrobe" class="lt-btn">Guarda-Roupa Virtual</a>
+      <a href="https://instagram.com/nathalybraaz" target="_blank" class="lt-btn">Instagram</a>
+      <a href="https://github.com/nathalybraaz" target="_blank" class="lt-btn">GitHub</a>
+    </div>
+  </section>
+
+  <footer class="landing-footer">
+    <p>© 2025 Life Stylish - Seu Guarda-Roupa Virtual</p>
+  </footer>
+
+  <!-- 🔹 Script principal -->
+  <script src="js/script.js" defer></script>
+
+
+  <!-- 🔹 VLibras -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+  </script>
+
+  <!-- 🔹 Alternância de tema -->
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      themeToggle.textContent = isDark ? '🌙' : '☀️';
+      localStorage.setItem('theme', isDark ? 'light' : 'dark');
+    });
+
+    // Mantém o tema salvo
+    if (localStorage.getItem('theme') === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeToggle.textContent = '☀️';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+  --primary: #e91e63;
+  --primary-light: #f48fb1;
+  --primary-dark: #ad1457;
+  --background: #fdfdfd;
+  --text-dark: #333;
+  --text-light: #fff;
+  --gray-light: #f3f3f3;
+  --shadow: rgba(0,0,0,0.08);
+}
+
+:root[data-theme="dark"] {
+  --background: #121212;
+  --text-dark: #f1f1f1;
+  --text-light: #fff;
+  --gray-light: #2b2b2b;
+  --primary: #ff8ebc;
+  --primary-light: #ffb3d1;
+  --primary-dark: #c2185b;
+  --shadow: rgba(0,0,0,0.5);
+}
+
+/* Transições suaves */
+body, button, input, select {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.2s ease;
+}
+
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: var(--background);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+/* Header */
+.landing-header {
+  text-align: center;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: var(--text-light);
+  border-radius: 0 0 40px 40px;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+.topbar { display:flex; justify-content:space-between; align-items:center; max-width:1100px; margin:0 auto; }
+.topbar h1 { margin:0; font-size:1.6rem; font-weight:600; }
+.controls { display:flex; gap:8px; align-items:center; }
+
+/* ==== BOTÕES PRINCIPAIS ==== */
+.btn {
+  padding: 12px 22px;
+  margin: 6px;
+  background: var(--text-light);
+  color: var(--primary);
+  border-radius: 40px;
+  text-decoration: none;
+  font-weight: 600;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-block;
+  box-shadow: 0 4px 10px var(--shadow);
+}
+.btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  background: var(--primary-light);
+  color: var(--text-light);
+  border-color: var(--primary-dark);
+}
+.btn.small { padding: 6px 10px; font-size: 0.95rem; border-radius: 8px; }
+
+.btn-alt {
+  background: var(--primary-dark);
+  color: var(--text-light);
+}
+.btn-alt:hover {
+  background: var(--primary);
+  transform: scale(1.08);
+}
+
+/* ==== BOTÕES INTERATIVOS DE FILTRO E BUSCA ==== */
+input[type="search"],
+select,
+label[for="onlyFavorites"],
+#occasion-selector {
+  padding: 12px 18px;
+  border-radius: 30px;
+  border: 2px solid var(--primary-light);
+  background: var(--text-light);
+  color: var(--text-dark);
+  box-shadow: 0 4px 10px var(--shadow);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+input[type="search"]:hover,
+select:hover,
+label[for="onlyFavorites"]:hover,
+#occasion-selector:hover {
+  border-color: var(--primary-dark);
+  transform: scale(1.05);
+  box-shadow: 0 6px 14px var(--shadow);
+}
+
+/* Features */
+.features {
+  display:flex; justify-content:center; gap:20px; margin:30px auto; flex-wrap:wrap; max-width:1100px; padding:0 20px;
+}
+.feature {
+  background: var(--text-light);
+  padding:20px;
+  border-radius:12px;
+  min-width:200px;
+  text-align:center;
+  box-shadow: 0 6px 18px var(--shadow);
+  color:var(--text-dark);
+}
+.feature h3 { margin:0 0 8px; color:var(--primary-dark); }
+
+/* Wardrobe */
+.wardrobe-section { padding:40px 20px; background:var(--gray-light); text-align:center; color:var(--text-dark); border-radius:20px; }
+.wardrobe-section h2 { color:var(--primary-dark); }
+
+/* ==== PADRONIZAÇÃO DAS IMAGENS DAS PEÇAS ==== */
+.card img,
+.item img,
+.roupa img {
+  width: 100%;
+  max-width: 180px; 
+  height: 220px; 
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  display: block;
+  margin: 0 auto;
+}
+.card img:hover,
+.item img:hover,
+.roupa img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* Cards */
+.grid { display:grid; grid-template-columns: repeat(auto-fill,minmax(150px,1fr)); gap:12px; margin-top:20px; }
+.card {
+  background: var(--text-light);
+  padding:8px;
+  border-radius:12px;
+  text-align:center;
+  border:1px solid #eee;
+  box-shadow:0 4px 14px var(--shadow);
+  position:relative;
+  color:var(--text-dark);
+}
+.card strong { display:block; margin-top:8px; }
+
+/* Botões de ação */
+.delete-btn { position:absolute; top:6px; right:6px; background: rgba(255,0,0,0.85); color:#fff; border:none; border-radius:50%; width:26px; height:26px; cursor:pointer; font-size:0.9rem; transition: all 0.3s ease; }
+.delete-btn:hover { transform: scale(1.1); background: #ff1744; }
+.favorite-btn { position:absolute; bottom:6px; right:6px; background:transparent; border:none; font-size:1.3rem; cursor:pointer; color:gold; transition: all 0.3s ease; }
+.favorite-btn:hover { transform: scale(1.2) rotate(10deg); }
+
+/* Look builder */
+.look-container { display:flex; flex-wrap:wrap; gap:30px; max-width:1200px; margin:20px auto; padding:0 16px; }
+.look-display {
+  position:relative;
+  width:320px;
+  background:var(--gray-light);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 8px 16px var(--shadow);
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.look-piece {
+  width: 70%;
+  max-height: 100px; /* antes 110px */
+  object-fit: contain;
+  margin: 6px 0;
+}
+
+/* Footer */
+.landing-footer {
+  text-align:center;
+  padding:18px;
+  background:var(--primary-dark);
+  color:var(--text-light);
+  font-size:0.9rem;
+  border-radius: 40px 40px 0 0;
+  margin-top:40px;
+}
+
+/* Dark Mode extras */
+:root[data-theme="dark"] .feature,
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .selector-card,
+:root[data-theme="dark"] .linktree-container {
+  background:var(--gray-light);
+  color:var(--text-dark);
+  box-shadow:0 2px 6px rgba(255,255,255,0.03);
+}
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea {
+  background:#1e1e1e;
+  color:#fff;
+  border:1px solid #333;
+}
+
+/* ======================================
+   IMAGENS DAS PEÇAS (corrigido)
+   ====================================== */
+.clothing-img {
+  width: 100%;
+  max-width: 180px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 20px;
+  display: block;
+  margin: 10px auto;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Efeito hover */
+.clothing-img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* Ajuste extra para os seletores de peças */
+.selector-card {
+  text-align: center;
+  background: var(--bg-card, #fff);
+  border-radius: 15px;
+  padding: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.selector-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+}
+
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .look-container { flex-direction:column; align-items:center; }
+  .look-display { width:90%; max-width:360px; }
+  .selector-grid { gap:8px; }
+}
